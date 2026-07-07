@@ -1,4 +1,4 @@
-export type ListingCategory = 'rooms' | 'roommates' | 'food' | 'mess' | 'study';
+export type ListingCategory = 'rooms' | 'roommates' | 'food' | 'mess' | 'study' | 'vacancies';
 
 export interface Listing {
   id: string;
@@ -30,4 +30,10 @@ export interface CategoryCount {
 export interface LocationCount {
   name: string;
   count: number;
+}
+
+export interface Room {
+  id: string;
+  title: string;
+  location: string;
 }

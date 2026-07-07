@@ -66,6 +66,12 @@ export default function ListingCard({ listing }: ListingCardProps) {
       borderClass: 'border-amber-100 dark:border-amber-900/30',
       tagBgClass: 'bg-[var(--tag-study-bg)] text-[var(--tag-study-text)]',
     },
+    vacancies: {
+      textClass: 'text-[var(--tag-study-text)]',
+      bgClass: 'bg-[var(--tag-study-bg)]',
+      borderClass: 'border-amber-100 dark:border-amber-900/30',
+      tagBgClass: 'bg-[var(--tag-study-bg)] text-[var(--tag-study-text)]',
+    },
     mess: {
       textClass: 'text-[var(--tag-mess-text)]',
       bgClass: 'bg-[var(--tag-mess-bg)]',
@@ -74,7 +80,7 @@ export default function ListingCard({ listing }: ListingCardProps) {
     },
   };
 
-  const config = categoryConfigs[category] || categoryConfigs.rooms;
+  const config = categoryConfigs[category as keyof typeof categoryConfigs] || categoryConfigs.rooms;
 
   return (
     <div className="flex flex-col sm:flex-row items-stretch gap-4 md:gap-6 w-full group">

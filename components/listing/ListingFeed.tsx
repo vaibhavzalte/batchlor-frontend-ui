@@ -1,15 +1,19 @@
 'use client';
 
 import React from 'react';
-import { SearchX, Inbox, RefreshCw } from 'lucide-react';
+import { SearchX, RefreshCw } from 'lucide-react';
 import { useLayoutStore } from '@/store/useLayoutStore';
 import { useListings } from '@/hooks/useListings';
 import ListingCard from '@/components/cards/ListingCard';
-import { Skeleton } from '@/components/ui/skeleton';
 
 export default function ListingFeed() {
-  const { activeCategory, searchQuery } = useLayoutStore();
-  const { data: listings, isLoading, isError, refetch } = useListings(activeCategory, searchQuery);
+  const { activeCategory, searchQuery, selectedLocation, selectedTime } = useLayoutStore();
+  const { data: listings, isLoading, isError, refetch } = useListings(
+    activeCategory,
+    searchQuery,
+    selectedLocation,
+    selectedTime,
+  );
 
   if (isLoading) {
     return (
