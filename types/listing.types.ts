@@ -1,0 +1,33 @@
+export type ListingCategory = 'rooms' | 'roommates' | 'food' | 'mess' | 'study';
+
+export interface Listing {
+  id: string;
+  title: string;
+  category: ListingCategory;
+  location: string;
+  price: string;
+  pricePeriod: string; // e.g. "month", "plate", etc.
+  negotiable?: boolean;
+  userName: string;
+  userAvatar: string;
+  imageUrl: string;
+  verified?: boolean;
+  timestamp: string;
+  details: string[]; // e.g. ["2BHK", "2nd Floor"]
+  amenities: string[]; // e.g. ["Fully Furnished", "WiFi", "Parking"]
+  tags: string[]; // e.g. ["Any Gender", "2 Sharing", "Available from 1 Aug"]
+  timePosted: string; // e.g. "10:30 AM", "Yesterday, 8:45 PM"
+  checkmarks?: boolean; // Show visual tick marks
+}
+
+export interface CategoryCount {
+  name: string;
+  id: ListingCategory | 'all';
+  count: number;
+  iconName: string;
+}
+
+export interface LocationCount {
+  name: string;
+  count: number;
+}
